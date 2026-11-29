@@ -1,7 +1,7 @@
 -- ox_lib owns the public API and caller identity; kora_lib owns the one shared
 -- browser surface. The final owner argument is private bridge metadata and is
 -- never visible to a consumer using lib.* or exports.ox_lib:*.
-local qblib = exports.kora_lib
+local kora_lib = exports.kora_lib
 local settings = require 'resource.settings'
 local progress
 
@@ -10,67 +10,67 @@ local function owner()
 end
 
 function lib.alertDialog(data, timeout)
-    return qblib:ox_alertDialog(data, timeout, owner())
+    return kora_lib:ox_alertDialog(data, timeout, owner())
 end
 
 function lib.closeAlertDialog(reason)
-    return qblib:ox_closeAlertDialog(reason, owner())
+    return kora_lib:ox_closeAlertDialog(reason, owner())
 end
 
 function lib.setClipboard(value)
-    return qblib:ox_setClipboard(value, owner())
+    return kora_lib:ox_setClipboard(value, owner())
 end
 
 function lib.showContext(id)
-    return qblib:ox_showContext(id, owner())
+    return kora_lib:ox_showContext(id, owner())
 end
 
 function lib.registerContext(context)
-    return qblib:ox_registerContext(context, owner())
+    return kora_lib:ox_registerContext(context, owner())
 end
 
 function lib.getOpenContextMenu()
-    return qblib:ox_getOpenContextMenu(owner())
+    return kora_lib:ox_getOpenContextMenu(owner())
 end
 
 function lib.hideContext(onExit)
-    return qblib:ox_hideContext(onExit, owner())
+    return kora_lib:ox_hideContext(onExit, owner())
 end
 
 function lib.inputDialog(heading, rows, options)
-    return qblib:ox_inputDialog(heading, rows, options, owner())
+    return kora_lib:ox_inputDialog(heading, rows, options, owner())
 end
 
 function lib.closeInputDialog()
-    return qblib:ox_closeInputDialog(owner())
+    return kora_lib:ox_closeInputDialog(owner())
 end
 
 function lib.setNuiFocus(allowInput, disableCursor)
-    return qblib:ox_setNuiFocus(allowInput, disableCursor, owner())
+    return kora_lib:ox_setNuiFocus(allowInput, disableCursor, owner())
 end
 
 function lib.resetNuiFocus()
-    return qblib:ox_resetNuiFocus(owner())
+    return kora_lib:ox_resetNuiFocus(owner())
 end
 
 function lib.registerMenu(data, callback)
-    return qblib:ox_registerMenu(data, callback, owner())
+    return kora_lib:ox_registerMenu(data, callback, owner())
 end
 
 function lib.showMenu(id, startIndex)
-    return qblib:ox_showMenu(id, startIndex, owner())
+    return kora_lib:ox_showMenu(id, startIndex, owner())
 end
 
 function lib.hideMenu(onExit)
-    return qblib:ox_hideMenu(onExit, owner())
+    return kora_lib:ox_hideMenu(onExit, owner())
 end
 
 function lib.setMenuOptions(id, options, index)
-    return qblib:ox_setMenuOptions(id, options, index, owner())
+    return kora_lib:ox_setMenuOptions(id, options, index, owner())
 end
 
 function lib.getOpenMenu()
-    return qblib:ox_getOpenMenu(owner())
+    return kora_lib:ox_getOpenMenu(owner())
 end
 
 function lib.notify(data)
@@ -79,7 +79,7 @@ function lib.notify(data)
     payload.sound = nil
     payload.position = payload.position or settings.notification_position
 
-    local result = qblib:ox_notify(payload, owner())
+    local result = kora_lib:ox_notify(payload, owner())
 
     if sound then
         if sound.bank then lib.requestAudioBank(sound.bank) end
@@ -108,7 +108,7 @@ local function runProgress(data, method)
     local resourceName = owner()
     local ok, result, extra = OxProgressProps.run(data, resourceName, function()
         if progress == false then return false end
-        return qblib[method](qblib, data, resourceName)
+        return kora_lib[method](kora_lib, data, resourceName)
     end)
     progress = nil
 
@@ -130,8 +130,8 @@ function lib.cancelProgress()
     if not progress then error('No progress bar is active', 2) end
     progress = false
 
-    if qblib:ox_progressActive(owner()) then
-        qblib:ox_cancelProgress(owner())
+    if kora_lib:ox_progressActive(owner()) then
+        kora_lib:ox_cancelProgress(owner())
     end
 end
 
@@ -146,59 +146,59 @@ end)
 RegisterKeyMapping('cancelprogress', locale('cancel_progress'), 'keyboard', 'x')
 
 function lib.registerRadial(radial)
-    return qblib:ox_registerRadial(radial, owner())
+    return kora_lib:ox_registerRadial(radial, owner())
 end
 
 function lib.getCurrentRadialId()
-    return qblib:ox_getCurrentRadialId(owner())
+    return kora_lib:ox_getCurrentRadialId(owner())
 end
 
 function lib.hideRadial()
-    return qblib:ox_hideRadial(owner())
+    return kora_lib:ox_hideRadial(owner())
 end
 
 function lib.addRadialItem(items, parentMenuId)
-    return qblib:ox_addRadialItem(items, parentMenuId, owner())
+    return kora_lib:ox_addRadialItem(items, parentMenuId, owner())
 end
 
 function lib.removeRadialItem(id, parentMenuId)
-    return qblib:ox_removeRadialItem(id, parentMenuId, owner())
+    return kora_lib:ox_removeRadialItem(id, parentMenuId, owner())
 end
 
 function lib.clearRadialItems()
-    return qblib:ox_clearRadialItems(owner())
+    return kora_lib:ox_clearRadialItems(owner())
 end
 
 function lib.disableRadial(state)
-    return qblib:ox_disableRadial(state, owner())
+    return kora_lib:ox_disableRadial(state, owner())
 end
 
 function lib.showRadialMenu(id)
-    return qblib:ox_showRadialMenu(id, owner())
+    return kora_lib:ox_showRadialMenu(id, owner())
 end
 
 function lib.skillCheck(difficulty, inputs)
-    return qblib:ox_skillCheck(difficulty, inputs, owner())
+    return kora_lib:ox_skillCheck(difficulty, inputs, owner())
 end
 
 function lib.cancelSkillCheck()
-    return qblib:ox_cancelSkillCheck(owner())
+    return kora_lib:ox_cancelSkillCheck(owner())
 end
 
 function lib.skillCheckActive()
-    return qblib:ox_skillCheckActive(owner())
+    return kora_lib:ox_skillCheckActive(owner())
 end
 
 function lib.showTextUI(text, options)
-    return qblib:ox_showTextUI(text, options, owner())
+    return kora_lib:ox_showTextUI(text, options, owner())
 end
 
 function lib.hideTextUI()
-    return qblib:ox_hideTextUI(owner())
+    return kora_lib:ox_hideTextUI(owner())
 end
 
 function lib.isTextUIOpen()
-    return qblib:ox_isTextUIOpen(owner())
+    return kora_lib:ox_isTextUIOpen(owner())
 end
 
 RegisterNetEvent('ox_lib:alertDialog', function(data)

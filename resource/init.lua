@@ -48,7 +48,7 @@ cache = {
 function lib.hasLoaded()
     if GetResourceState('kora_lib') == 'started' then return true end
 
-    return '^1qblib must be started before ox_lib compatibility consumers.^0'
+    return '^1kora_lib must be started before ox_lib compatibility consumers.^0'
 end
 
 require = lib.require

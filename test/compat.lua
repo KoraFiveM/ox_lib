@@ -79,18 +79,18 @@ local function testResourceBridge()
     local keyMappings = {}
     local nextObject = 1000
     local stateBagPlayer = 2
-    local qblib
-    qblib = setmetatable({}, {
+    local kora_lib
+    kora_lib = setmetatable({}, {
         __index = function(_, method)
             return function(self, ...)
-                equal(self, qblib, ('%s must use FiveM colon export dispatch'):format(method))
+                equal(self, kora_lib, ('%s must use FiveM colon export dispatch'):format(method))
                 calls[#calls + 1] = { method = method, args = table.pack(...) }
                 return method
             end
         end,
     })
 
-    environment.exports = setmetatable({ kora_lib = qblib }, {
+    environment.exports = setmetatable({ kora_lib = kora_lib }, {
         __call = function(_, name, handler)
             registered[name] = handler
         end,
@@ -100,7 +100,7 @@ local function testResourceBridge()
     end
 
     loadResource('resource/init.lua', environment)
-    equal(registered.hasLoaded(), true, 'resource must report loaded when qblib is started')
+    equal(registered.hasLoaded(), true, 'resource must report loaded when kora_lib is started')
 
     environment.GetInvokingResource = function() return 'consumer-resource' end
     environment.require = function(path)
@@ -190,8 +190,8 @@ local function testResourceBridge()
     loadResource('resource/progressProps/client.lua', environment)
     loadResource('resource/interface/client.lua', environment)
 
-    equal(#calls, 1, 'locale bootstrap must reach the shared qblib NUI')
-    equal(calls[1].method, 'ox_setLocale', 'locale bootstrap must use the qblib locale ingress')
+    equal(#calls, 1, 'locale bootstrap must reach the shared kora_lib NUI')
+    equal(calls[1].method, 'ox_setLocale', 'locale bootstrap must use the kora_lib locale ingress')
     equal(calls[1].args[1], 'en', 'locale bootstrap must preserve the persisted locale key')
     equal(calls[1].args[2].ui.confirm, 'Confirm', 'locale bootstrap must forward the ox locale catalog')
     equal(calls[1].args[3], 'ox_lib', 'locale bootstrap must be owned by the compatibility resource')
@@ -216,14 +216,14 @@ local function testResourceBridge()
 
     equal(registered.setLocale('de'), nil, 'setLocale must retain the upstream nil return')
     local localeCall = calls[#calls]
-    equal(localeCall.method, 'ox_setLocale', 'setLocale must update the shared qblib NUI locale')
+    equal(localeCall.method, 'ox_setLocale', 'setLocale must update the shared kora_lib NUI locale')
     equal(localeCall.args[1], 'de', 'setLocale must forward the selected key')
     equal(localeCall.args[3], 'consumer-resource', 'setLocale must retain consumer ownership')
 
     local payload = { description = 'hello' }
-    equal(registered.notify(payload), 'ox_notify', 'notify must return the qblib result')
+    equal(registered.notify(payload), 'ox_notify', 'notify must return the kora_lib result')
     local call = calls[#calls]
-    equal(call.method, 'ox_notify', 'notify must use the matching qblib export')
+    equal(call.method, 'ox_notify', 'notify must use the matching kora_lib export')
     truthy(call.args[1] ~= payload, 'notify must not mutate the caller payload')
     equal(call.args[1].description, payload.description, 'notify description must be preserved')
     equal(call.args[1].position, 'top-right', 'notify must apply the persisted default position')
@@ -238,11 +238,11 @@ local function testResourceBridge()
             { pos = vector(0, 0, 0), rot = vector(0, 0, 0) },
         },
     }
-    equal(registered.progressBar(progressData), 'ox_progressBar', 'progress must retain the qblib result')
+    equal(registered.progressBar(progressData), 'ox_progressBar', 'progress must retain the kora_lib result')
     equal(#progressData.prop, 1, 'invalid progress props must be removed without aborting progress')
     call = calls[#calls]
-    equal(call.method, 'ox_progressBar', 'progress must use the matching qblib export')
-    equal(call.args[1].prop, progressData.prop, 'qblib must create the local player progress props')
+    equal(call.method, 'ox_progressBar', 'progress must use the matching kora_lib export')
+    equal(call.args[1].prop, progressData.prop, 'kora_lib must create the local player progress props')
     equal(call.args[1].canCancel, true, 'progress must preserve the upstream cancellation contract')
     equal(environment.LocalPlayer.state.invBusy, 'previous', 'progress must restore the prior inventory busy state')
     equal(serverEvents[#serverEvents - 1].name, 'ox_lib:progressProps', 'progress props must be published')
@@ -269,7 +269,7 @@ local function testResourceBridge()
     stateHandler('player:42', 'lib:progressProps', {
         model = 'valid', pos = vector(0, 0, 0), rot = vector(0, 0, 0),
     }, nil, false)
-    equal(nextObject, objectBeforeOwnState, 'the qblib-owned local prop must not be duplicated by its statebag update')
+    equal(nextObject, objectBeforeOwnState, 'the kora_lib-owned local prop must not be duplicated by its statebag update')
 
     stateBagPlayer = 2
     stateHandler('player:22', 'lib:progressProps', {
@@ -282,11 +282,11 @@ local function testResourceBridge()
     local beforeEvents = #serverEvents
     environment.IsEntityDead = function() return true end
     equal(registered.progressCircle({ duration = 1000 }), nil, 'disallowed progress must return nil before starting')
-    equal(#calls, beforeCalls, 'disallowed progress must not reach qblib')
+    equal(#calls, beforeCalls, 'disallowed progress must not reach kora_lib')
     equal(#serverEvents, beforeEvents, 'disallowed progress must not publish props')
 
     environment.GetResourceState = function() return 'stopped' end
-    truthy(registered.hasLoaded():find('qblib must be started', 1, true), 'hasLoaded must expose its load-order failure')
+    truthy(registered.hasLoaded():find('kora_lib must be started', 1, true), 'hasLoaded must expose its load-order failure')
 end
 
 local function testConsumerImport()
@@ -450,4 +450,4 @@ testResourceBridge()
 testConsumerImport()
 testStateBagRequestValidation()
 testVersionAndDependency()
-print('ok - ox_lib import and qblib forwarding contract')
+print('ok - ox_lib import and kora_lib forwarding contract')
