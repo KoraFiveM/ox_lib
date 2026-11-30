@@ -1,7 +1,7 @@
-# ox_lib compatibility resource
+# ox_lib (Kora compatibility shim)
 
-This resource preserves the FiveM-facing ox_lib 3.39.0 import and API surface
-while kora_lib owns the shared UI implementation. Existing resources can keep:
+Kora compatibility shim for scripts that expect `ox_lib`. It preserves the FiveM-facing ox_lib 3.39.0 import and API surface
+while `kora_lib` (the Kora framework library) owns the shared UI implementation. Existing resources can keep:
 
 ```lua
 shared_script '@ox_lib/init.lua'
@@ -30,9 +30,9 @@ as byte-for-byte upstream UI parity; the manifest/import surface, public
 exports, return values, ownership, and non-UI modules are the compatibility
 contract of this resource.
 
-## Install only for a legacy manifest import
+## Requirements and installation
 
-This wrapper is optional. Do not add it to a default configuration: start it
+Requires `kora_lib`. New Kora resources use `kora_lib` directly and do not need this shim; the Kora installer / txAdmin recipe adds it only when needed. This wrapper is optional. Do not add it to a default configuration: start it
 only when an installed legacy resource imports `@ox_lib/init.lua`. Start
 `kora_lib` before this resource, and start an importing resource after `ox_lib`:
 
@@ -81,3 +81,11 @@ Anything missing fails, except the documented headless soft list in
 `ox:primaryShade`); extras are printed as `info:`. NUI actions/callbacks are not
 part of the extracted surface. Regenerate the golden only on a reviewed version
 bump: `lua5.4 test/parity.lua emit <ox_lib checkout> > test/parity.golden.json`.
+
+## Credits
+
+Non-UI modules are vendored from [overextended/ox_lib](https://github.com/overextended/ox_lib) by Linden, Luke and contributors, used under LGPL-3.0-or-later. See [NOTICE.md](NOTICE.md).
+
+## Licence
+
+LGPL-3.0-or-later, see [LICENSE](LICENSE).
