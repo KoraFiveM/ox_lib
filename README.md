@@ -44,7 +44,7 @@ ensure ox_inventory # stock ox_inventory, if used, goes after ox_lib
 
 Order: `kora_lib` -> `ox_lib` -> `ox_inventory` (and any other `@ox_lib` consumer).
 `lib.hasLoaded()` returns `true` once `kora_lib` is `started`; otherwise it
-returns the string `^1qblib must be started before ox_lib compatibility
+returns the string `^1kora_lib must be started before ox_lib compatibility
 consumers.^0`, which consumers such as ox_inventory print and abort on.
 
 ## Modifications to upstream behaviour (2026-10-31)

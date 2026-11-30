@@ -8,7 +8,7 @@ author 'qbcore2 compatibility team; consumer modules by Overextended'
 version '3.39.0'
 license 'LGPL-3.0-or-later'
 repository 'https://github.com/qbcore2/ox_lib'
-description 'Headless ox_lib 3.39.0 compatibility surface backed by qblib'
+description 'Headless ox_lib 3.39.0 compatibility surface backed by kora_lib'
 
 dependencies {
     '/server:7290',
