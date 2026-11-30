@@ -4,10 +4,10 @@ use_experimental_fxv2_oal 'yes'
 lua54 'yes'
 
 name 'ox_lib'
-author 'qbcore2 compatibility team; consumer modules by Overextended'
+author 'Kora compatibility team; consumer modules by Overextended'
 version '3.39.0'
 license 'LGPL-3.0-or-later'
-repository 'https://github.com/qbcore2/ox_lib'
+repository 'https://github.com/KoraFiveM/ox_lib'
 description 'Headless ox_lib 3.39.0 compatibility surface backed by kora_lib'
 
 dependencies {
